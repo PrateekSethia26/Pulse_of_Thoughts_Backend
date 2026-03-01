@@ -24,7 +24,7 @@ app.use(
     origin: process.env.FRONTEND_URL,
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE"],
-  })
+  }),
 );
 
 // file upload middleware
@@ -32,16 +32,21 @@ app.use(
   fileUpload({
     useTempFiles: true,
     tempFileDir: "/tmp/",
-  })
+  }),
 );
 
 // DB (Need to make class)
-try {
-  mongoose.connect(MONGO_URL);
-  console.log("Connected to DB");
-} catch (error) {
-  console.log(error);
-}
+// try {
+//   mongoose.connect(MONGO_URL);
+//   console.log("Connected to DB");
+// } catch (error) {
+//   console.log(error);
+// }
+
+mongoose
+  .connect(MONGO_URL)
+  .then(() => console.log("Connected to DB"))
+  .catch((err) => console.error("DB connection error:", err));
 
 // defining Routes ( define the version also app.use("/v1/..."))
 app.use("/api/users", userRoute); // Here it will go user.route.js and call register function
